@@ -50,3 +50,14 @@ function next(){i=(i+1)%people.length;show()}
 function like(){alert("You liked "+people[i].name);next()}
 show();
 </script></body></html>},
+<script>
+const p=[
+{name:"Ama, 26",bio:"London, UK - Nurse",photo:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=800"},
+{name:"Kwame, 29",bio:"Toronto, Canada - Engineer",photo:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800"},
+{name:"Efua, 24",bio:"Accra, Ghana - Designer",photo:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800"}];
+let j=0;
+function sh(){photo.src=p[j].photo;pname.textContent=p[j].name;bio.textContent=p[j].bio}
+function next(){j=(j+1)%p.length;sh()}
+function like(){alert("You liked "+p[j].name);next()}
+sh();
+</script>
