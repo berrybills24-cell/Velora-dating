@@ -42,4 +42,11 @@ header{display:flex;justify-content:space-between;align-items:center;padding:16p
 <script>
 const people=[
 {name:"Ama, 26",bio:"London, UK • Nurse • Music and travel",photo:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=800"},
-{name:"Kwame, 29",bio:"Toronto, Canada • Engineer • Football and food",photo:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800"},
+{name:"Kwame, 29",bio:"Toronto, Canada • Engineer • Football and food",photo:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800{name:"Efua, 24",bio:"Accra, Ghana • Designer • Movies and beach",photo:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800"},
+{name:"Daniel, 31",bio:"New York, USA • Teacher • Books and gym",photo:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800"}];
+let i=0;
+function show(){photo.src=people[i].photo;pname.textContent=people[i].name;bio.textContent=people[i].bio}
+function next(){i=(i+1)%people.length;show()}
+function like(){alert("You liked "+people[i].name);next()}
+show();
+</script></body></html>},
