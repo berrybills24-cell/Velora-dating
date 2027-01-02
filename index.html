@@ -1,17 +1,16 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Velora</title><style>body{font-family:Arial;margin:0;background:#fff0f5;text-align:center}header{background:#e91e63;color:#fff;padding:20px}.card{background:#fff;width:90%;max-width:380px;margin:20px auto;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px #0003;touch-action:none;cursor:grab}.card img{width:100%;height:420px;object-fit:cover;pointer-events:none}button{font-size:28px;border:0;border-radius:50%;width:70px;height:70px;margin:10px;box-shadow:0 3px 10px #0003}#join{background:#fff;width:90%;max-width:380px;margin:20px auto;padding:20px;border-radius:20px}input{width:90%;padding:12px;margin:6px;border:1px solid #ccc;border-radius:10px}.joinbtn{font-size:18px;width:auto;height:auto;border-radius:12px;background:#e91e63;color:#fff;padding:12px 25px}</style></head><body>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Velora</title><style>body{font-family:Arial;margin:0;background:#fff0f5;text-align:center}header{background:#e91e63;color:#fff;padding:20px}.card{background:#fff;width:90%;max-width:380px;margin:20px auto;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px #0003;touch-action:none}.card img{width:100%;height:420px;object-fit:cover;pointer-events:none}button{font-size:28px;border:0;border-radius:50%;width:70px;height:70px;margin:10px}#join{background:#fff;width:90%;max-width:380px;margin:20px auto;padding:20px;border-radius:20px}input{width:90%;padding:12px;margin:6px;border:1px solid #ccc;border-radius:10px}.joinbtn{font-size:18px;width:auto;height:auto;border-radius:12px;background:#e91e63;color:#fff;padding:12px 25px}</style></head><body>
 <header><h1>Velora 💖</h1><p>Find love, friendship and real connection</p></header>
-<div class="card" id="card"><img id="photo"><h2 id="name"></h2><p id="bio"></p></div>
-<button onclick="next(false)">❌</button><button onclick="next(true)">❤️</button>
-<p id="msg"></p>
+<div class="card" id="card"><img id="photo"><h2 id="pname"></h2><p id="pbio"></p></div>
+<button onclick="next(false)">❌</button><button onclick="next(true)">❤️</button><p id="msg"></p>
 <section id="join"><h2>Join Velora Free</h2><input id="jn" placeholder="Your name, age e.g. Kojo, 27"><input id="jb" placeholder="City - small bio"><input id="ji" placeholder="Photo link (optional)"><br><button class="joinbtn" onclick="join()">Join Now</button></section>
 <script>
 let p=[{n:"Ama, 26",b:"Accra, Ghana - Nurse, loves music",img:"https://i.pravatar.cc/600?img=47"},{n:"Efua, 24",b:"Kumasi, Ghana - Teacher, loves movies",img:"https://i.pravatar.cc/600?img=45"},{n:"Akosua, 28",b:"Takoradi, Ghana - Designer",img:"https://i.pravatar.cc/600?img=44"}];
-let i=0,card=document.getElementById("card");
-function show(){if(i>=p.length){name.textContent="No more profiles";bio.textContent="Join below make your own show";photo.src="https://i.pravatar.cc/600?img=12";return}photo.src=p[i].img;name.textContent=p[i].n;bio.textContent=p[i].b;card.style.transform=""}
+let i=0,card=document.getElementById("card"),pname=document.getElementById("pname"),pbio=document.getElementById("pbio"),photo=document.getElementById("photo"),msg=document.getElementById("msg");
+function show(){if(i>=p.length){pname.textContent="No more profiles";pbio.textContent="Join below make your own show";photo.src="https://i.pravatar.cc/600?img=12";return}photo.src=p[i].img;pname.textContent=p[i].n;pbio.textContent=p[i].b;card.style.transform=""}
 function next(like){if(i>=p.length)return;msg.textContent=like?"❤️ You liked "+p[i].n:"Passed "+p[i].n;i++;show()}
-function join(){if(!jn.value)return alert("Put your name first");p.push({n:jn.value,b:jb.value||"Ghana",img:ji.value||"https://i.pravatar.cc/600?img=13"});alert("Welcome to Velora 💖 Your profile don join queue");jn.value=jb.value=ji.value="";if(i>=p.length-1)show()}
+function join(){let jn=document.getElementById("jn"),jb=document.getElementById("jb"),ji=document.getElementById("ji");if(!jn.value)return alert("Put your name first");p.push({n:jn.value,b:jb.value||"Ghana",img:ji.value||"https://i.pravatar.cc/600?img=13"});alert("Welcome to Velora 💖");jn.value=jb.value=ji.value=""}
 let sx=0,drag=false;
-card.onpointerdown=e=>{drag=true;sx=e.clientX;card.setPointerCapture(e.pointerId)};
+card.onpointerdown=e=>{drag=true;sx=e.clientX};
 card.onpointermove=e=>{if(drag)card.style.transform="translateX("+(e.clientX-sx)+"px) rotate("+((e.clientX-sx)/15)+"deg)"};
 card.onpointerup=e=>{drag=false;let d=e.clientX-sx;if(d>90)next(true);else if(d<-90)next(false);else card.style.transform=""};
 show();
